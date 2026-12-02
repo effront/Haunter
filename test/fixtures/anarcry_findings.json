@@ -1,0 +1,72 @@
+[
+  {
+    "module": "SSRF",
+    "endpoint": "https://target.com/api/fetch?url=",
+    "title": "Server-Side Request Forgery - Internal Network Access",
+    "severity": "CRITICAL",
+    "evidence": "Response contains ami-id from AWS metadata endpoint. Token: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U",
+    "impact": "Internal network access via SSRF allows reading cloud metadata",
+    "reproduction": "curl -X GET 'https://target.com/api/fetch?url=http://169.254.169.254/latest/meta-data/ami-id' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U'",
+    "recommendation": "Validate and restrict URL schemes and destinations in server-side requests",
+    "cweId": "CWE-918",
+    "cweTitle": "Server-Side Request Forgery (SSRF)",
+    "cvssVector": "AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+    "cvssScore": 10.0
+  },
+  {
+    "module": "SQLi",
+    "endpoint": "https://target.com/api/users?id=",
+    "title": "SQL Injection - Error-Based",
+    "severity": "HIGH",
+    "evidence": "Database error: syntax error near unexpected token. API-Key: sk-proj-abc123def456",
+    "impact": "Attacker can extract database contents via error messages",
+    "reproduction": "curl 'https://target.com/api/users?id=1%27+OR+1%3D1--' -H 'Cookie: session=abc123secret'",
+    "recommendation": "Use parameterized queries or prepared statements",
+    "cweId": "CWE-89",
+    "cweTitle": "SQL Injection",
+    "cvssVector": "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cvssScore": 9.8
+  },
+  {
+    "module": "XSS",
+    "endpoint": "https://target.com/search",
+    "title": "Reflected Cross-Site Scripting",
+    "severity": "MEDIUM",
+    "evidence": "Input reflected in response without encoding",
+    "impact": "Attacker can execute JavaScript in victim's browser",
+    "reproduction": "Navigate to https://target.com/search?q=<script>alert(1)</script>",
+    "recommendation": "Encode output and implement Content-Security-Policy",
+    "cweId": "CWE-79",
+    "cweTitle": "Cross-site Scripting (XSS)",
+    "cvssVector": "AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+    "cvssScore": 6.1
+  },
+  {
+    "module": "Headers",
+    "endpoint": "https://target.com/",
+    "title": "Missing Security Headers",
+    "severity": "INFO",
+    "evidence": "X-Frame-Options header not set",
+    "impact": "Site may be vulnerable to clickjacking",
+    "reproduction": "curl -I https://target.com/",
+    "recommendation": "Add X-Frame-Options: DENY or SAMEORIGIN header",
+    "cweId": "CWE-1021",
+    "cweTitle": "Improper Restriction of Rendered UI Layers",
+    "cvssVector": "AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+    "cvssScore": 4.3
+  },
+  {
+    "module": "JWT",
+    "endpoint": "https://target.com/api/auth",
+    "title": "JWT Algorithm None Accepted",
+    "severity": "CRITICAL",
+    "evidence": "Server accepted JWT with alg:none. Password found: p4ssw0rd_leaked",
+    "impact": "Authentication bypass via algorithm confusion",
+    "reproduction": "Send JWT with header {\"alg\":\"none\"} and empty signature",
+    "recommendation": "Explicitly validate JWT algorithm against allowlist",
+    "cweId": "CWE-327",
+    "cweTitle": "Use of a Broken or Risky Cryptographic Algorithm",
+    "cvssVector": "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+    "cvssScore": 9.1
+  }
+]

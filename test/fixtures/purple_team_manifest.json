@@ -1,0 +1,56 @@
+{
+  "assessment_id": "pt-2026-001",
+  "name": "Q4 Purple Team Exercise",
+  "target_assets": ["asset-web-01", "asset-api-01", "asset-db-01"],
+  "observation_window": {
+    "start": "2026-11-29T00:00:00Z",
+    "end": "2026-11-29T23:59:59Z"
+  },
+  "test_cases": [
+    {
+      "test_id": "tc-001",
+      "category": "injection",
+      "asset_id": "asset-api-01",
+      "attack_technique": "T1190",
+      "description": "SQL injection against user endpoint",
+      "expected_event_types": ["web.attack.sqli", "ids.alert"],
+      "expected_rule_ids": ["haunter.web.sqli-attempt"]
+    },
+    {
+      "test_id": "tc-002",
+      "category": "authentication",
+      "asset_id": "asset-web-01",
+      "attack_technique": "T1110",
+      "description": "Brute force authentication",
+      "expected_event_types": ["authentication.failure"],
+      "expected_rule_ids": ["haunter.auth.failure-threshold"]
+    },
+    {
+      "test_id": "tc-003",
+      "category": "network_discovery",
+      "asset_id": "asset-web-01",
+      "attack_technique": "T1046",
+      "description": "Port scanning activity",
+      "expected_event_types": ["network.scan"],
+      "expected_rule_ids": ["haunter.recon.port-scan"]
+    },
+    {
+      "test_id": "tc-004",
+      "category": "access_control",
+      "asset_id": "asset-api-01",
+      "attack_technique": "T1078",
+      "description": "Privilege escalation attempt",
+      "expected_event_types": ["authorization.violation"],
+      "expected_rule_ids": ["haunter.authz.privilege-escalation"]
+    },
+    {
+      "test_id": "tc-005",
+      "category": "application_anomaly",
+      "asset_id": "asset-web-01",
+      "attack_technique": "T1059",
+      "description": "Command injection via web form",
+      "expected_event_types": ["web.attack.cmdi"],
+      "expected_rule_ids": ["haunter.web.command-injection"]
+    }
+  ]
+}

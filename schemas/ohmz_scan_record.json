@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://effront.gg/schemas/ohmz/scan_record.json",
+  "title": "OhmZ ScanRecord",
+  "description": "Single port scan result from OhmZ (derived from src/output.zig ScanRecord struct)",
+  "type": "object",
+  "required": ["ip", "port", "protocol", "status", "rtt_us", "timestamp"],
+  "properties": {
+    "ip": {
+      "description": "Target IP address. u32 integer internally, formatted as dotted-quad string in JSON output. Future: tagged union for IPv6.",
+      "oneOf": [
+        {"type": "string", "format": "ipv4"},
+        {"type": "string", "format": "ipv6"},
+        {"type": "integer", "minimum": 0, "maximum": 4294967295}
+      ]
+    },
+    "port": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535,
+      "description": "Target port (u16)"
+    },
+    "protocol": {
+      "type": "string",
+      "enum": ["tcp", "udp", "sctp"],
+      "description": "Transport protocol"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["open", "closed", "filtered"],
+      "description": "nmap-compatible port status"
+    },
+    "service": {
+      "type": ["string", "null"],
+      "description": "Detected service name (requires -sV). Optional."
+    },
+    "version": {
+      "type": ["string", "null"],
+      "description": "Detected service version (requires -sV). Optional."
+    },
+    "extra": {
+      "type": ["string", "null"],
+      "description": "Extra info (e.g., OS). Optional."
+    },
+    "tls": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether port was detected as TLS-wrapped. Only present in JSON when true."
+    },
+    "scripts": {
+      "type": ["string", "null"],
+      "description": "Pipe-delimited script results (requires -sC). Format: 'script-name: result | script-name: result'. Optional."
+    },
+    "rtt_us": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Round-trip time in microseconds (u64)"
+    },
+    "timestamp": {
+      "type": "integer",
+      "description": "Unix epoch timestamp (i64)"
+    }
+  },
+  "additionalProperties": false
+}

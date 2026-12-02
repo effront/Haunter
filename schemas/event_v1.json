@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://effront.gg/schemas/haunter/event_v1.json",
+  "title": "Haunter Normalized Event v1",
+  "description": "Normalized security event envelope as defined in PRD v1.1 section 8.1",
+  "type": "object",
+  "required": ["schema_version", "event_id", "source_id", "occurred_at", "ingested_at", "event_type", "category"],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Event envelope schema version"
+    },
+    "event_id": {
+      "type": "string",
+      "description": "Unique event identifier"
+    },
+    "source_id": {
+      "type": "string",
+      "description": "Source system identifier"
+    },
+    "source_event_id": {
+      "type": ["string", "null"],
+      "description": "Original event ID from source system"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the event occurred (UTC ISO 8601)"
+    },
+    "ingested_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When Haunter ingested the event (UTC ISO 8601)"
+    },
+    "event_type": {
+      "type": "string",
+      "description": "Dot-separated event type (e.g., authentication.failure, web.attack.sqli)"
+    },
+    "category": {
+      "type": "string",
+      "description": "Top-level event category"
+    },
+    "asset_id": {
+      "type": ["string", "null"],
+      "description": "Reference to Haunter asset"
+    },
+    "actor": {
+      "type": ["object", "null"],
+      "properties": {
+        "id": {"type": "string"},
+        "type": {"type": "string"},
+        "name": {"type": "string"}
+      },
+      "description": "Actor who caused the event"
+    },
+    "network": {
+      "type": ["object", "null"],
+      "properties": {
+        "source_ip": {"type": "string"},
+        "source_port": {"type": "integer"},
+        "destination_ip": {"type": "string"},
+        "destination_port": {"type": "integer"},
+        "protocol": {"type": "string"}
+      },
+      "description": "Network context"
+    },
+    "outcome": {
+      "type": ["string", "null"],
+      "enum": ["success", "failure", "unknown", null],
+      "description": "Event outcome"
+    },
+    "attributes": {
+      "type": "object",
+      "description": "Source-specific attributes"
+    },
+    "raw_ref": {
+      "type": ["string", "null"],
+      "description": "Reference to raw evidence storage"
+    },
+    "tags": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Classification tags"
+    }
+  },
+  "additionalProperties": false
+}

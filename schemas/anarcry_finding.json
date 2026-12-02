@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://effront.gg/schemas/anarcry/finding.json",
+  "title": "AnarCry Finding",
+  "description": "Single security finding from AnarCry (derived from model/Finding.java 12-field record)",
+  "type": "object",
+  "required": ["module", "endpoint", "title", "severity"],
+  "properties": {
+    "module": {
+      "type": "string",
+      "description": "Scanner module name (e.g., SQLi, XSS, SSRF, JWT, CORS, TLS, Crawler, Infra)"
+    },
+    "endpoint": {
+      "type": "string",
+      "description": "Affected URL or path"
+    },
+    "title": {
+      "type": "string",
+      "description": "Finding title. Part of dedup key: module|endpoint|title"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"],
+      "description": "CVSS v3.1 score-mapped severity (see Severity.java)"
+    },
+    "evidence": {
+      "type": ["string", "null"],
+      "description": "Raw evidence snippet. May contain sensitive data - must be redacted before persistence."
+    },
+    "impact": {
+      "type": ["string", "null"],
+      "description": "Impact description from scanner or enriched from KB"
+    },
+    "reproduction": {
+      "type": ["string", "null"],
+      "description": "Step-by-step reproduction. May contain credentials/tokens - must be redacted."
+    },
+    "recommendation": {
+      "type": ["string", "null"],
+      "description": "Remediation guidance from KB"
+    },
+    "cweId": {
+      "type": ["string", "null"],
+      "description": "CWE classification (auto-resolved from CweRegistry). Format: CWE-NNN"
+    },
+    "cweTitle": {
+      "type": ["string", "null"],
+      "description": "CWE title (auto-resolved from CweRegistry)"
+    },
+    "cvssVector": {
+      "type": ["string", "null"],
+      "description": "CVSS v3.1 vector string (auto-resolved from CweRegistry per module)"
+    },
+    "cvssScore": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "CVSS v3.1 score (calculated from vector via CvssCalculator)"
+    }
+  },
+  "additionalProperties": false
+}

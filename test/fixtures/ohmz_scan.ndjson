@@ -1,0 +1,4 @@
+{"ip":3232235786,"port":443,"protocol":"tcp","status":"open","service":"https","version":"nginx/1.25.3","extra":"Ubuntu","tls":true,"scripts":"http-title: Dashboard | http-robots: 3 disallowed","rtt_us":1250,"timestamp":1732886400}
+{"ip":3232235786,"port":22,"protocol":"tcp","status":"open","service":"ssh","version":"OpenSSH_9.6","extra":null,"tls":false,"scripts":null,"rtt_us":850,"timestamp":1732886401}
+{"ip":3232235786,"port":8080,"protocol":"tcp","status":"filtered","service":null,"version":null,"extra":null,"tls":false,"scripts":null,"rtt_us":0,"timestamp":1732886402}
+{"ip":167772170,"port":80,"protocol":"tcp","status":"open","service":"http","version":"Apache/2.4.58","extra":"Debian","tls":false,"scripts":"http-title: Welcome","rtt_us":2300,"timestamp":1732886403}

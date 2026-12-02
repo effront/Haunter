@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://effront.gg/schemas/haunter/sarif_v2.1.0_subset.json",
+  "title": "SARIF v2.1.0 Subset for AnarCry Import",
+  "description": "Minimal SARIF v2.1.0 schema subset that Haunter's SARIF parser expects",
+  "type": "object",
+  "required": ["version", "runs"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "version": {
+      "type": "string",
+      "const": "2.1.0"
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tool", "results"],
+        "properties": {
+          "tool": {
+            "type": "object",
+            "required": ["driver"],
+            "properties": {
+              "driver": {
+                "type": "object",
+                "required": ["name"],
+                "properties": {
+                  "name": {"type": "string"},
+                  "version": {"type": "string"},
+                  "informationUri": {"type": "string"},
+                  "rules": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["id"],
+                      "properties": {
+                        "id": {"type": "string"},
+                        "name": {"type": "string"},
+                        "shortDescription": {
+                          "type": "object",
+                          "properties": {"text": {"type": "string"}}
+                        },
+                        "properties": {
+                          "type": "object",
+                          "properties": {
+                            "cweId": {"type": "string"},
+                            "cweTitle": {"type": "string"},
+                            "cvssVector": {"type": "string"},
+                            "cvssScore": {"type": "number"}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["ruleId", "message"],
+              "properties": {
+                "ruleId": {"type": "string"},
+                "level": {
+                  "type": "string",
+                  "enum": ["error", "warning", "note", "none"]
+                },
+                "message": {
+                  "type": "object",
+                  "required": ["text"],
+                  "properties": {"text": {"type": "string"}}
+                },
+                "locations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "physicalLocation": {
+                        "type": "object",
+                        "properties": {
+                          "artifactLocation": {
+                            "type": "object",
+                            "properties": {"uri": {"type": "string"}}
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "properties": {
+                  "type": "object",
+                  "properties": {
+                    "severity": {"type": "string"},
+                    "evidence": {"type": "string"},
+                    "impact": {"type": "string"},
+                    "reproduction": {"type": "string"},
+                    "recommendation": {"type": "string"},
+                    "cweId": {"type": "string"},
+                    "cvssVector": {"type": "string"},
+                    "cvssScore": {"type": "number"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
