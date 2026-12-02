@@ -4,10 +4,16 @@ defmodule HaunterApi.Plugs.Tenant do
 
   import Plug.Conn
 
+  @health_paths ["/health/live", "/health/ready"]
+
   @impl true
   def init(opts), do: opts
 
   @impl true
+  def call(%Plug.Conn{request_path: path} = conn, _opts) when path in @health_paths do
+    conn
+  end
+
   def call(conn, _opts) do
     case conn.assigns[:tenant_id] do
       nil ->

@@ -45,6 +45,8 @@ defmodule Haunter.Graveyard do
   end
 
   def ingest_batch(events, tenant_id) when is_list(events) do
+    ensure_assets(events, tenant_id)
+
     {accepted, rejected} =
       Enum.reduce(events, {0, 0}, fn event_data, {acc_ok, acc_err} ->
         attrs = Map.put(event_data, "tenant_id", tenant_id)
@@ -55,11 +57,28 @@ defmodule Haunter.Graveyard do
         end
       end)
 
-    if rejected > 0 do
-      {:ok, %{accepted: accepted, rejected: rejected}}
-    else
-      {:ok, %{accepted: accepted, rejected: 0}}
-    end
+    {:ok, %{accepted: accepted, rejected: rejected}}
+  end
+
+  defp ensure_assets(events, tenant_id) do
+    now = DateTime.utc_now()
+
+    events
+    |> Enum.map(&(&1["asset_id"] || &1[:asset_id]))
+    |> Enum.reject(&is_nil/1)
+    |> Enum.uniq()
+    |> Enum.each(fn asset_id ->
+      Repo.insert(
+        %Haunter.Oracle.Asset{
+          id: asset_id,
+          tenant_id: tenant_id,
+          first_seen: now,
+          last_seen: now
+        },
+        on_conflict: {:replace, [:last_seen]},
+        conflict_target: :id
+      )
+    end)
   end
 
   def count_events(filters \\ %{}) do

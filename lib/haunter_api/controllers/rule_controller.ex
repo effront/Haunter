@@ -7,7 +7,17 @@ defmodule HaunterApi.Controllers.RuleController do
       %{"rule" => rule_def} when is_map(rule_def) ->
         case Haunter.Phantom.validate_rule(rule_def) do
           {:ok, validated} ->
-            JSON.success(conn, %{valid: true, rule: validated})
+            rule_json = %{
+              id: validated.id,
+              version: validated.version,
+              name: validated.name,
+              status: validated.status,
+              severity: validated.severity,
+              hash: validated.hash,
+              predicate_count: length(validated.predicates)
+            }
+
+            JSON.success(conn, %{valid: true, rule: rule_json})
 
           {:error, errors} when is_list(errors) ->
             JSON.success(conn, %{valid: false, errors: errors}, 200)

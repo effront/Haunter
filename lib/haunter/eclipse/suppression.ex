@@ -2,6 +2,7 @@ defmodule Haunter.Eclipse.Suppression do
   use Ecto.Schema
   import Ecto.Changeset
 
+  @derive {Jason.Encoder, except: [:__meta__]}
   @primary_key {:id, :binary_id, autogenerate: true}
 
   schema "suppressions" do
