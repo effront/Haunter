@@ -178,7 +178,7 @@ defmodule Haunter.Integrations.AnarCryAdapterTest do
     test "imports native findings from fixture" do
       path = Path.join(@fixtures_dir, "anarcry_findings.json")
       assert {:ok, result} = AnarCryAdapter.import_file(path)
-      assert length(result.findings) >= 3
+      assert Enum.count(result.findings) >= 3
       assert MapSet.size(result.hosts) >= 1
     end
 
@@ -192,7 +192,7 @@ defmodule Haunter.Integrations.AnarCryAdapterTest do
       path = Path.join(@fixtures_dir, "anarcry_findings.json")
       {:ok, result} = AnarCryAdapter.import_file(path)
       dedup_keys = Enum.map(result.findings, & &1.dedup_key)
-      assert length(dedup_keys) == length(Enum.uniq(dedup_keys))
+      assert dedup_keys == Enum.uniq(dedup_keys)
     end
   end
 
@@ -200,7 +200,7 @@ defmodule Haunter.Integrations.AnarCryAdapterTest do
     test "imports SARIF fixture" do
       path = Path.join(@fixtures_dir, "anarcry_sarif.json")
       assert {:ok, result} = AnarCryAdapter.import_file(path)
-      assert length(result.findings) >= 1
+      assert result.findings != []
       assert hd(result.findings).source_tool == "AnarCry"
     end
 

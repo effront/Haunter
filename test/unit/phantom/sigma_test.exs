@@ -72,7 +72,7 @@ defmodule Haunter.Phantom.SigmaTest do
 
       assert {:error, %{unsupported: unsupported}} = Sigma.translate(sigma)
       assert is_list(unsupported)
-      assert length(unsupported) > 0
+      assert unsupported != []
     end
 
     test "handles multiple field values as OR" do

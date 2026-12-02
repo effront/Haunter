@@ -34,7 +34,7 @@ defmodule Haunter.Integration.ImportTest do
       assert {:error, errors} =
                Haunter.Integrations.OhmzAdapter.import(records, tenant_id: "test-tenant")
 
-      assert length(errors) > 0
+      assert errors != []
     end
   end
 

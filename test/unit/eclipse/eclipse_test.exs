@@ -156,7 +156,7 @@ defmodule Haunter.Eclipse.EclipseTest do
     test "new alert triggers notification" do
       alert = build(:alert, status: "new", severity: "high")
       notifications = Eclipse.build_notifications(alert)
-      assert length(notifications) > 0
+      assert notifications != []
       assert hd(notifications).type == :alert_created
     end
   end

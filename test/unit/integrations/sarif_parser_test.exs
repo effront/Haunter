@@ -164,7 +164,7 @@ defmodule Haunter.Integrations.SarifParserTest do
       }
 
       assert {:ok, findings} = SarifParser.parse(sarif)
-      assert length(findings) == 2
+      assert Enum.count(findings) == 2
       assert Enum.at(findings, 0).tool_name == "Tool1"
       assert Enum.at(findings, 1).tool_name == "Tool2"
     end
@@ -211,7 +211,7 @@ defmodule Haunter.Integrations.SarifParserTest do
         {:ok, content} = File.read(path)
         {:ok, data} = Jason.decode(content)
         assert {:ok, findings} = SarifParser.parse(data)
-        assert length(findings) >= 1
+        assert findings != []
 
         ssrf = Enum.find(findings, &(&1.module == "SSRF"))
         assert ssrf != nil

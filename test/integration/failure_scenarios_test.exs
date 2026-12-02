@@ -34,7 +34,7 @@ defmodule Haunter.Integration.FailureScenariosTest do
         |> Enum.filter(fn {_, pid, _, _} -> is_pid(pid) end)
         |> Enum.map(fn {_, pid, _, _} -> pid end)
 
-      if length(worker_pids) > 0 do
+      if worker_pids != [] do
         Process.exit(hd(worker_pids), :kill)
         Process.sleep(500)
         new_pid = Process.whereis(Haunter.PipelineSupervisor)
@@ -65,7 +65,7 @@ defmodule Haunter.Integration.FailureScenariosTest do
       Process.sleep(1500)
 
       {:ok, claimed} = Haunter.Graveyard.Inbox.claim_batch(10)
-      assert length(claimed) >= 1
+      assert claimed != []
     end
   end
 

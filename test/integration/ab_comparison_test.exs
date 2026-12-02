@@ -54,7 +54,7 @@ defmodule Haunter.Integration.ABComparisonTest do
       {:ok, comparison} = Haunter.Revenant.compare(events, [rule], [rule])
       assert comparison.new_matches == []
       assert comparison.removed_matches == []
-      assert length(comparison.unchanged_matches) > 0
+      assert comparison.unchanged_matches != []
     end
 
     test "new rule catches previously undetected events" do
@@ -86,7 +86,7 @@ defmodule Haunter.Integration.ABComparisonTest do
           ]
 
       {:ok, comparison} = Haunter.Revenant.compare(events, old_rules, new_rules)
-      assert length(comparison.new_matches) >= 1
+      assert comparison.new_matches != []
     end
 
     test "replay writes to separate namespace (no live notifications)" do
