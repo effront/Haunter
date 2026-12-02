@@ -1,0 +1,55 @@
+---
+schema_version: 1
+id: haunter.auth.failure-threshold
+version: 1
+name: Repeated authentication failures
+status: experimental
+severity: medium
+match:
+  all:
+    - field: event_type
+      op: eq
+      value: authentication.failure
+aggregate:
+  group_by: [asset_id, network.source_ip]
+  window_seconds: 300
+  count_gte: 5
+metadata:
+  attack_techniques: [T1110]
+  description: Investigate repeated authentication failures.
+---
+schema_version: 1
+id: haunter.web.sqli-attempt
+version: 1
+name: SQL Injection Attempt Detected
+status: active
+severity: high
+match:
+  all:
+    - field: event_type
+      op: eq
+      value: web.attack.sqli
+    - field: outcome
+      op: in
+      value: [blocked, detected]
+metadata:
+  attack_techniques: [T1190]
+  description: SQL injection attempt detected by IDS.
+---
+schema_version: 1
+id: haunter.recon.port-scan
+version: 1
+name: Port Scanning Activity
+status: active
+severity: medium
+match:
+  all:
+    - field: event_type
+      op: eq
+      value: network.scan
+    - field: attributes.ports_scanned
+      op: gte
+      value: 100
+metadata:
+  attack_techniques: [T1046]
+  description: Significant port scanning detected.

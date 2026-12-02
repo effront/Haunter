@@ -1,0 +1,75 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "AnarCry",
+          "version": "2.5.0",
+          "informationUri": "https://github.com/effront/anarcry",
+          "rules": [
+            {
+              "id": "SSRF",
+              "shortDescription": {"text": "Server-Side Request Forgery"},
+              "properties": {"cweId": "CWE-918", "cvssVector": "AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N", "cvssScore": 10.0}
+            },
+            {
+              "id": "SQLi",
+              "shortDescription": {"text": "SQL Injection"},
+              "properties": {"cweId": "CWE-89", "cvssVector": "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H", "cvssScore": 9.8}
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "SSRF",
+          "level": "error",
+          "message": {"text": "Server-Side Request Forgery - Internal Network Access"},
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {"uri": "https://target.com/api/fetch?url="}
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "evidence": "Response contains ami-id from AWS metadata endpoint",
+            "impact": "Internal network access via SSRF allows reading cloud metadata",
+            "reproduction": "curl -X GET 'https://target.com/api/fetch?url=http://169.254.169.254/latest/meta-data/ami-id'",
+            "recommendation": "Validate and restrict URL schemes and destinations",
+            "cweId": "CWE-918",
+            "cweTitle": "Server-Side Request Forgery (SSRF)",
+            "cvssVector": "AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+            "cvssScore": 10.0
+          }
+        },
+        {
+          "ruleId": "SQLi",
+          "level": "error",
+          "message": {"text": "SQL Injection - Error-Based"},
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {"uri": "https://target.com/api/users?id="}
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "evidence": "Database error: syntax error near unexpected token",
+            "impact": "Attacker can extract database contents via error messages",
+            "reproduction": "curl 'https://target.com/api/users?id=1' OR 1=1--'",
+            "recommendation": "Use parameterized queries or prepared statements",
+            "cweId": "CWE-89",
+            "cweTitle": "SQL Injection",
+            "cvssVector": "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "cvssScore": 9.8
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://effront.gg/schemas/haunter/purple_team_manifest.json",
+  "title": "Purple Team Exercise Manifest",
+  "description": "Authorized exercise manifest for Purple Team coverage assessment",
+  "type": "object",
+  "required": ["assessment_id", "test_cases"],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "default": 1
+    },
+    "assessment_id": {
+      "type": "string",
+      "description": "Unique assessment identifier"
+    },
+    "title": {
+      "type": "string",
+      "description": "Assessment title"
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "target": {"type": "string"},
+        "assets": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "time_window": {
+          "type": "object",
+          "required": ["start", "end"],
+          "properties": {
+            "start": {"type": "string", "format": "date-time"},
+            "end": {"type": "string", "format": "date-time"}
+          }
+        }
+      }
+    },
+    "tools": {
+      "type": "object",
+      "properties": {
+        "offensive": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string"},
+            "version": {"type": "string"}
+          }
+        },
+        "discovery": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string"},
+            "version": {"type": "string"}
+          }
+        }
+      }
+    },
+    "test_cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "asset_id"],
+        "properties": {
+          "id": {"type": "string"},
+          "category": {"type": "string"},
+          "technique": {"type": "string", "description": "MITRE ATT&CK technique ID"},
+          "description": {"type": "string"},
+          "asset_id": {"type": "string"},
+          "finding_ref": {
+            "type": ["object", "null"],
+            "properties": {
+              "module": {"type": "string"},
+              "endpoint": {"type": "string"}
+            }
+          },
+          "expected_event_types": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "expected_rule_ids": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

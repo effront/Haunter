@@ -1,0 +1,8 @@
+[
+  {"ip":"192.168.1.10","port":443,"protocol":"tcp","status":"open","service":"https","version":"nginx/1.25.3","extra":"Ubuntu","tls":true,"scripts":"http-title: Dashboard | http-robots: 3 disallowed","rtt_us":1250,"timestamp":1732886400},
+  {"ip":"192.168.1.10","port":22,"protocol":"tcp","status":"open","service":"ssh","version":"OpenSSH 9.6","rtt_us":850,"timestamp":1732886401},
+  {"ip":"192.168.1.10","port":8080,"protocol":"tcp","status":"filtered","rtt_us":0,"timestamp":1732886402},
+  {"ip":"10.0.0.10","port":80,"protocol":"tcp","status":"open","service":"http","version":"Apache/2.4.58","extra":"Debian","scripts":"http-title: Welcome","rtt_us":2300,"timestamp":1732886403},
+  {"ip":"10.0.0.10","port":3306,"protocol":"tcp","status":"closed","service":"mysql","rtt_us":100,"timestamp":1732886404},
+  {"ip":"10.0.0.10","port":53,"protocol":"udp","status":"open","service":"dns","rtt_us":800,"timestamp":1732886405}
+]
