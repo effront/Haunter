@@ -5,6 +5,8 @@ defmodule Haunter.Application do
 
   @impl true
   def start(_type, _args) do
+    :ets.new(:haunter_rate_limits, [:named_table, :public, :set, read_concurrency: true])
+
     port = Application.get_env(:haunter, HaunterApi.Endpoint, [])[:port] || 4000
 
     children = [

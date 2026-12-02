@@ -2,6 +2,7 @@ defmodule Haunter.Graveyard.Event do
   use Ecto.Schema
   import Ecto.Changeset
 
+  @derive {Jason.Encoder, except: [:__meta__]}
   @primary_key {:id, :binary_id, autogenerate: true}
   @foreign_key_type :binary_id
 
@@ -33,5 +34,6 @@ defmodule Haunter.Graveyard.Event do
     |> validate_required(@required)
     |> validate_number(:schema_version, greater_than: 0)
     |> unique_constraint(:event_id)
+    |> foreign_key_constraint(:asset_id)
   end
 end

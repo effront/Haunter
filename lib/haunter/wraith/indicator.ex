@@ -2,6 +2,7 @@ defmodule Haunter.Wraith.Indicator do
   use Ecto.Schema
   import Ecto.Changeset
 
+  @derive {Jason.Encoder, except: [:__meta__]}
   @primary_key {:id, :binary_id, autogenerate: true}
 
   schema "indicators" do

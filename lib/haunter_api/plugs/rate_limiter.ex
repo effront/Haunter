@@ -9,13 +9,7 @@ defmodule HaunterApi.Plugs.RateLimiter do
   @table :haunter_rate_limits
 
   @impl true
-  def init(opts) do
-    unless :ets.whereis(@table) != :undefined do
-      :ets.new(@table, [:named_table, :public, :set, read_concurrency: true])
-    end
-
-    opts
-  end
+  def init(opts), do: opts
 
   @impl true
   def call(conn, _opts) do
